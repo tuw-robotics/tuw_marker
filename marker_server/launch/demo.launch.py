@@ -27,10 +27,12 @@
 # POSSIBILITY OF SUCH DAMAGE.
 
 
-"""Demo: publish a marker map and show it in RViz2.
+"""
+Demo: publish a marker map and show it in RViz2.
 
-  ros2 launch marker_server demo.launch.py
-  ros2 launch marker_server demo.launch.py markers_file:=/path/to/markers.yml
+Usage:
+ros2 launch marker_server demo.launch.py
+ros2 launch marker_server demo.launch.py markers_file:=/path/to/markers.yml
 """
 
 import os
