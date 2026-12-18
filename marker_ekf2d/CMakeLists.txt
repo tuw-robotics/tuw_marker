@@ -70,4 +70,16 @@ install(TARGETS
   RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  # code style: own uncrustify config (ament_code_style.cfg, 200 columns), headers parsed as C++
+  set(ament_cmake_uncrustify_ADDITIONAL_ARGS CONFIG_FILE ${CMAKE_CURRENT_SOURCE_DIR}/ament_code_style.cfg)
+  set(ament_cmake_uncrustify_LANGUAGE C++)
+  # cpplint is called below with the same line length as the uncrustify config
+  list(APPEND AMENT_LINT_AUTO_EXCLUDE ament_cmake_cpplint)
+  ament_lint_auto_find_test_dependencies()
+  find_package(ament_cmake_cpplint REQUIRED)
+  ament_cpplint(MAX_LINE_LENGTH 200)
+endif()
+
 ament_package()

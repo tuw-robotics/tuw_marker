@@ -188,7 +188,3 @@ If the file can't be read, a field is missing or an id appears twice, `marker_se
 ```bash
 ros2 run marker_server marker_server --ros-args -p markers_file:=/path/to/markers.yml
 ```
-
-## More information
-
-[ai_info.md](ai_info.md) describes the filter equations, the frame and marker conventions, the tests that were run and the open points.

@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>marker_ekf2d</name>
-  <version>0.0.0</version>
+  <version>1.0.0</version>
   <description>Self-localization with an EKF on 2D poses using marker detections</description>
   <maintainer email="markus.bader@tuwien.ac.at">Markus Bader</maintainer>
   <license>BSD-3-Clause</license>
