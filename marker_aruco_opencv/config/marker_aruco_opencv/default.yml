@@ -1,0 +1,18 @@
+# parameters of the node aruco_detector (package marker_aruco_opencv), all startup only
+/**:
+  ros__parameters:
+    # ArUco dictionary: 4X4_50 ... 7X7_1000, ARUCO_ORIGINAL, ARUCO_MIP_36h12,
+    # APRILTAG_16h5, APRILTAG_25h9, APRILTAG_36h10, APRILTAG_36h11
+    dictionary: 4X4_50
+    # [m] side length of the black square of a marker
+    marker_size: 0.1
+    # subscribe image_raw/compressed (sensor_msgs/CompressedImage) instead of image_raw
+    image_compressed: false
+    # use the projection matrix P and no distortion of camera_info
+    image_is_rectified: false
+    # publish the received image as rgb8 with the detections drawn on marker/image
+    publish_debug_image: true
+    # [m] copied into marker_msgs/MarkerDetection, 0 for unknown
+    distance_min: 0.0
+    distance_max: 0.0
+    distance_max_id: 0.0
