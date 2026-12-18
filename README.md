@@ -1,4 +1,4 @@
-# marker_msgs
+# tuw_marker
 
 ROS 2 repository with messages to describe markers/fiducials and their detections, a server publishing a map of known markers, and an RViz2 plugin to visualize them.
 
@@ -12,7 +12,7 @@ ROS 2 repository with messages to describe markers/fiducials and their detection
 
 ```bash
 cd ~/ros2_ws/src
-git clone -b ros2 https://github.com/tuw-robotics/marker_msgs.git
+git clone -b lyrical https://github.com/tuw-robotics/tuw_marker.git
 cd ~/ros2_ws
 rosdep install --from-paths src --ignore-src -y
 colcon build --packages-up-to marker_server marker_rviz_plugin
@@ -35,5 +35,4 @@ ros2 launch marker_server marker_map.launch.py markers_file:=/path/to/markers.ym
 
 ## License
 
-- `marker_msgs` and `marker_rviz_plugin`: BSD-2-Clause, see [LICENSE](LICENSE).
-- `marker_server`: BSD-3-Clause, see [marker_server/LICENSE](marker_server/LICENSE).
+BSD-3-Clause, see [LICENSE](LICENSE).
