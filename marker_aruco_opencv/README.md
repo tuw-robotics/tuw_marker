@@ -1,7 +1,7 @@
 # marker_aruco_opencv
 
 Detects ArUco (and AprilTag) markers in camera images with OpenCV and publishes them as
-`marker_msgs/MarkerDetection`, e.g. as input for `tuw_selfloc_ekf2d` or for the RViz2 displays of
+`marker_msgs/MarkerDetection`, e.g. as input for `marker_ekf2d` or for the RViz2 displays of
 [marker_rviz_plugin](../marker_rviz_plugin). Only `marker_msgs` are published (and on request a debug image): no tf,
 no `aruco_opencv_msgs`. It uses `cv::aruco::ArucoDetector` of the OpenCV `objdetect` module (OpenCV >= 4.7, no
 opencv_contrib).
@@ -22,9 +22,12 @@ ros2 launch marker_aruco_opencv demo.launch.py params_file:=/path/to/aruco_detec
 ![RViz2 with the detected markers in 3D, as overlay of the camera image and the debug image marker/image](res/screenshot_marker_aruco_opencv.png)
 
 RViz2 shows the detections (`marker/detection`) in 3D and as overlay of the camera image, and the debug image
-(`marker/image`). The bag `2026-12-11_16-12-37_camera_10s_zstd` (first 10 s, 119 MB, zstd compressed mcap) is not in git: put it into
-[`rosbag/`](rosbag). The install folder links `share/marker_aruco_opencv/rosbag` to this folder, so the bag is
-not copied.
+(`marker/image`). The bag `2026-12-11_16-12-37_camera_10s_zstd` (first 10 s, 119 MB, zstd compressed mcap) is not in git. If it
+is missing, the launch file downloads `2026-12-11_16-12-37_camera_10s_zstd.tar` from the
+[shared Google Drive folder](https://drive.google.com/drive/folders/1WO_m5T_iMdLxNYM4qXDlnpnwY6goz-9W)
+(argument `bag_url`, `bag_url:=none` turns the download off) and extracts it into [`rosbag/`](rosbag). The install
+folder links `share/marker_aruco_opencv/rosbag` to this folder, so the bag is downloaded once, not copied, and kept
+after a rebuild.
 
 ## Node `aruco_detector`
 

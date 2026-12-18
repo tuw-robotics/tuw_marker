@@ -18,7 +18,7 @@ find_package(tf2 REQUIRED)
 find_package(yaml_cpp_vendor REQUIRED)
 find_package(yaml-cpp REQUIRED)
 
-# library with the known (landmark) marker handling, used e.g. by tuw_selfloc_ekf2d
+# library with the known (landmark) marker handling, used e.g. by marker_ekf2d
 add_library(markers_hdl SHARED
   src/markers_hdl.cpp
 )

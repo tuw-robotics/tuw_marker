@@ -39,7 +39,7 @@ namespace marker_server
 {
 /**
  * Handles the known (landmark) markers.
- * Reads the known_markers.yml format (e.g. tuw_selfloc_ekf2d/config/selfloc/known_markers.yml)
+ * Reads the known_markers.yml format (e.g. config/marker_server/playground-180x300.yml)
  * into a marker_msgs/MarkerWithCovarianceArray.
  *
  * Each marker pose is given by position (x, y, z) and orientation (roll, pitch, yaw) [rad],
