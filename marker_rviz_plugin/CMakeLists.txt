@@ -71,4 +71,12 @@ install(PROGRAMS scripts/send_demo_msgs.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
+if(BUILD_TESTING)
+  # code style: own uncrustify config (ament_code_style.cfg, 200 columns), headers parsed as C++
+  find_package(ament_cmake_uncrustify REQUIRED)
+  ament_uncrustify(CONFIG_FILE ${CMAKE_CURRENT_SOURCE_DIR}/ament_code_style.cfg LANGUAGE C++)
+  find_package(ament_cmake_cpplint REQUIRED)
+  ament_cpplint(MAX_LINE_LENGTH 200)
+endif()
+
 ament_package()
