@@ -2,6 +2,14 @@
 Changelog for package marker_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.0.0 (2026-12-18)
+------------------
+* moved into the multi-package repository tuw_marker together with marker_rviz_plugin and marker_server
+* license changed to BSD-3-Clause
+* repository, bugtracker and website URLs point to tuw-robotics/tuw_marker
+* message overview image added to the README
+* Contributors: Markus Bader
+
 0.0.8 (2023-01-22)
 ------------------
 * updated for ros2
