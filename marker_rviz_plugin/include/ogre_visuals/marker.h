@@ -29,8 +29,8 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef MARKER_RVIZ_PLUGIN__OGRE_VISUALS__MARKER_H_
-#define MARKER_RVIZ_PLUGIN__OGRE_VISUALS__MARKER_H_
+#ifndef OGRE_VISUALS__MARKER_H_
+#define OGRE_VISUALS__MARKER_H_
 
 #include <memory>
 
@@ -65,7 +65,7 @@ public:
   /// Further calls do nothing.
   static void loadResources();
 
-  Marker(Ogre::SceneManager * scene_manager, Ogre::SceneNode * parent_node = nullptr, int id = -1);
+  explicit Marker(Ogre::SceneManager * scene_manager, Ogre::SceneNode * parent_node = nullptr, int id = -1);
 
   ~Marker() override;
 
@@ -103,4 +103,4 @@ protected:
 
 }  // namespace marker_rviz_plugin
 
-#endif  // MARKER_RVIZ_PLUGIN__OGRE_VISUALS__MARKER_H_
+#endif  // OGRE_VISUALS__MARKER_H_
