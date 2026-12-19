@@ -16,7 +16,7 @@ find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
 # cv::aruco::ArucoDetector is part of objdetect since OpenCV 4.7, no opencv_contrib needed
-find_package(OpenCV 4.7 REQUIRED COMPONENTS core imgcodecs calib3d objdetect)
+find_package(OpenCV 4.7 REQUIRED COMPONENTS core imgcodecs calib3d objdetect highgui)
 
 # composable node detecting ArUco markers in camera images, publishes marker_msgs/MarkerDetection,
 # also as executable: ros2 run marker_aruco_opencv aruco_detector

@@ -26,6 +26,7 @@ ros2 launch marker_aruco_opencv aruco_detector.launch.py
 ros2 launch marker_aruco_opencv aruco_detector.launch.py namespace:=p1a image_compressed:=true use_sim_time:=true
 ros2 launch marker_aruco_opencv aruco_detector.launch.py dictionary:=5X5_100 marker_size:=0.1
 ros2 launch marker_aruco_opencv aruco_detector.launch.py publish_debug_image:=true
+ros2 launch marker_aruco_opencv aruco_detector.launch.py open_debug_image:=true    # OpenCV window
 ```
 
 Every image gives one `MarkerDetection` with the header of the image (stamp and camera frame), also if no marker
@@ -50,6 +51,7 @@ until a `camera_info` with a focal length is received. `fov_horizontal` and `fov
 | `image_compressed` | `false` | subscribe `image_raw/compressed` instead of `image_raw` |
 | `image_is_rectified` | `false` | use the projection matrix `P` and no distortion |
 | `publish_debug_image` | `false` | publish `marker/image` |
+| `open_debug_image` | `false` | show the debug image (same drawing as `marker/image`) in an OpenCV window named after the node, e.g. `/p1a/aruco_detector`; needs a display |
 | `distance_min` | `0.0` | [m] `MarkerDetection.distance_min` |
 | `distance_max` | `0.0` | [m] `MarkerDetection.distance_max`, 0 for unknown |
 | `distance_max_id` | `0.0` | [m] `MarkerDetection.distance_max_id`, 0 for unknown |

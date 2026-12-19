@@ -37,6 +37,7 @@ Usage:
 ros2 launch marker_aruco_opencv aruco_detector.launch.py
 ros2 launch marker_aruco_opencv aruco_detector.launch.py namespace:=p1a image_compressed:=true
 ros2 launch marker_aruco_opencv aruco_detector.launch.py publish_debug_image:=true
+ros2 launch marker_aruco_opencv aruco_detector.launch.py open_debug_image:=true
 ros2 launch marker_aruco_opencv aruco_detector.launch.py dictionary:=5X5_100 marker_size:=0.1
 """
 
@@ -74,6 +75,9 @@ def generate_launch_description():
             'publish_debug_image', default_value='false',
             description='publish the image with the detections drawn on marker/image'),
         DeclareLaunchArgument(
+            'open_debug_image', default_value='false',
+            description='show the image with the detections drawn in an OpenCV window'),
+        DeclareLaunchArgument(
             'use_sim_time', default_value='false',
             description='use the simulation / bag time'),
         Node(
@@ -95,6 +99,8 @@ def generate_launch_description():
                     LaunchConfiguration('image_compressed'), value_type=bool),
                 'publish_debug_image': ParameterValue(
                     LaunchConfiguration('publish_debug_image'), value_type=bool),
+                'open_debug_image': ParameterValue(
+                    LaunchConfiguration('open_debug_image'), value_type=bool),
                 'use_sim_time': ParameterValue(
                     LaunchConfiguration('use_sim_time'), value_type=bool),
             }]),

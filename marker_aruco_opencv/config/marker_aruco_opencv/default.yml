@@ -12,6 +12,8 @@
     image_is_rectified: false
     # publish the received image as rgb8 with the detections drawn on marker/image
     publish_debug_image: true
+    # show the received image with the detections drawn in an OpenCV window (needs a display)
+    open_debug_image: false
     # [m] copied into marker_msgs/MarkerDetection, 0 for unknown
     distance_min: 0.0
     distance_max: 0.0

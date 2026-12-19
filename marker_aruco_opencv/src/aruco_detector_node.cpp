@@ -38,6 +38,7 @@
 #include <vector>
 
 #include <opencv2/calib3d.hpp>
+#include <opencv2/highgui.hpp>
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 
@@ -106,6 +107,8 @@ ArucoDetectorNode::ArucoDetectorNode(const rclcpp::NodeOptions & options)
   image_is_rectified_ = this->declare_parameter<bool>("image_is_rectified", false, startup_only("use the projection matrix P and no distortion"));
   publish_debug_image_ =
     this->declare_parameter<bool>("publish_debug_image", false, startup_only("publish the received image as rgb8 with the detections drawn on marker/image"));
+  open_debug_image_ =
+    this->declare_parameter<bool>("open_debug_image", false, startup_only("show the received image with the detections drawn in an OpenCV window"));
   distance_min_ = static_cast<float>(this->declare_parameter<double>("distance_min", 0.0, startup_only("[m] MarkerDetection.distance_min")));
   distance_max_ = static_cast<float>(this->declare_parameter<double>("distance_max", 0.0, startup_only("[m] MarkerDetection.distance_max, 0 for unknown")));
   distance_max_id_ =
@@ -144,6 +147,18 @@ ArucoDetectorNode::ArucoDetectorNode(const rclcpp::NodeOptions & options)
   if (publish_debug_image_) {
     RCLCPP_INFO(this->get_logger(), "debug image on [%s]", pub_debug_image_->get_topic_name());
   }
+  if (open_debug_image_) {
+    window_name_ = this->get_fully_qualified_name();
+    cv::namedWindow(window_name_, cv::WINDOW_NORMAL | cv::WINDOW_KEEPRATIO);
+    RCLCPP_INFO(this->get_logger(), "debug image in the window [%s]", window_name_.c_str());
+  }
+}
+
+ArucoDetectorNode::~ArucoDetectorNode()
+{
+  if (open_debug_image_) {
+    cv::destroyWindow(window_name_);
+  }
 }
 
 void ArucoDetectorNode::callback_camera_info(const sensor_msgs::msg::CameraInfo::ConstSharedPtr msg)
@@ -181,7 +196,7 @@ void ArucoDetectorNode::callback_image(const sensor_msgs::msg::Image::ConstShare
   cv_bridge::CvImageConstPtr image;
   try {
     // the debug image needs the colors, the detection alone works on mono8 as well
-    image = cv_bridge::toCvShare(msg, (msg->encoding == "mono8" && !publish_debug_image_) ? "mono8" : "bgr8");
+    image = cv_bridge::toCvShare(msg, (msg->encoding == "mono8" && !draw_debug_image()) ? "mono8" : "bgr8");
   } catch (const cv_bridge::Exception & e) {
     RCLCPP_ERROR_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "cv_bridge: %s", e.what());
     return;
@@ -193,7 +208,7 @@ void ArucoDetectorNode::callback_image_compressed(const sensor_msgs::msg::Compre
 {
   // wraps the buffer without copy, imdecode only reads it
   const cv::Mat buffer(1, static_cast<int>(msg->data.size()), CV_8UC1, const_cast<uint8_t *>(msg->data.data()));
-  const cv::Mat image = cv::imdecode(buffer, publish_debug_image_ ? cv::IMREAD_COLOR : cv::IMREAD_GRAYSCALE);
+  const cv::Mat image = cv::imdecode(buffer, draw_debug_image() ? cv::IMREAD_COLOR : cv::IMREAD_GRAYSCALE);
   if (image.empty()) {
     RCLCPP_ERROR_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "could not decode a compressed image (format %s)", msg->format.c_str());
     return;
@@ -207,7 +222,7 @@ void ArucoDetectorNode::process(const cv::Mat & image, const std_msgs::msg::Head
     RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "no camera_info on [%s] yet, image skipped", sub_camera_info_->get_topic_name());
     return;
   }
-  if (!publish_debug_image_) {
+  if (!draw_debug_image()) {
     pub_marker_->publish(detect(image, header));
     return;
   }
@@ -218,8 +233,14 @@ void ArucoDetectorNode::process(const cv::Mat & image, const std_msgs::msg::Head
     debug_image = image.clone();
   }
   pub_marker_->publish(detect(image, header, &debug_image));
-  cv::cvtColor(debug_image, debug_image, cv::COLOR_BGR2RGB);
-  pub_debug_image_->publish(*cv_bridge::CvImage(header, "rgb8", debug_image).toImageMsg());
+  if (open_debug_image_) {
+    cv::imshow(window_name_, debug_image);
+    cv::waitKey(1);  // lets HighGUI draw the window and handle its events
+  }
+  if (publish_debug_image_) {
+    cv::cvtColor(debug_image, debug_image, cv::COLOR_BGR2RGB);
+    pub_debug_image_->publish(*cv_bridge::CvImage(header, "rgb8", debug_image).toImageMsg());
+  }
 }
 
 marker_msgs::msg::MarkerDetection ArucoDetectorNode::detect(const cv::Mat & image, const std_msgs::msg::Header & header, cv::Mat * debug_image) const

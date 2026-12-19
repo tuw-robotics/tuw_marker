@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# downloaded bags stay local, only the empty folder is kept
+rosbag/*
+!rosbag/.gitkeep
