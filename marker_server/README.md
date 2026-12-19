@@ -50,8 +50,13 @@ markers:
 ```
 
 Each marker pose is given by position `x`, `y`, `z` [m] and orientation `roll`, `pitch`, `yaw` [rad]
-(R = Rz(yaw) · Ry(pitch) · Rx(roll)). `z`, `roll` and `pitch` are optional and zero if missing. With
-`roll` = `pitch` = 0 the x-axis of the pose is the direction the marker face is looking.
+(R = Rz(yaw) · Ry(pitch) · Rx(roll)). `z`, `roll` and `pitch` are optional and zero if missing.
+
+The face normal of a marker (the direction its printed face is looking) is the **z-axis** of the pose, the same
+convention as OpenCV ArUco ([marker_aruco_opencv](../marker_aruco_opencv)) and [marker_rviz](../marker_rviz),
+which draws the marker image in the xy plane of the pose. With `roll` = `pitch` = `yaw` = 0 a marker lies flat,
+face up. A marker on a wall needs `pitch: 1.57`, which turns the face normal to +x; `yaw` then turns it in the
+floor plane, so the face looks in the direction (cos `yaw`, sin `yaw`, 0), as in the example above.
 
 The covariance of each marker is the optional top-level `covariance` of the file (zero if missing). A marker can
 override it with its own `covariance`. Both are either 6 values, the diagonal (variances of x, y, z [m²],

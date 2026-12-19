@@ -44,7 +44,9 @@ namespace marker_server
  *
  * Each marker pose is given by position (x, y, z) and orientation (roll, pitch, yaw) [rad],
  * R = Rz(yaw) * Ry(pitch) * Rx(roll); roll and pitch are optional (zero if missing).
- * With roll = pitch = 0 the x-axis of the marker pose points in the direction the marker face is looking.
+ * The face normal (the direction the marker face is looking) is the z-axis of the marker pose
+ * (OpenCV ArUco convention). A marker on a wall has pitch = pi/2, its face then looks in the
+ * direction (cos(yaw), sin(yaw), 0).
  * The covariance is the optional top-level 'covariance' of the file, which a marker can override
  * with its own 'covariance'. Both are given either as 6 values (diagonal: variances of
  * x, y, z, roll, pitch, yaw) or as 36 values (full 6x6 matrix, row-major); missing means zero.
