@@ -120,7 +120,7 @@ Visualization Manager:
           {}
       Update Interval: 0
       Value: true
-    - Class: marker_rviz_plugin/MarkerDetection
+    - Class: marker_rviz/MarkerDetection
       Color Label: 170; 170; 170
       Enabled: true
       Marker Size: 0.10000000149011612

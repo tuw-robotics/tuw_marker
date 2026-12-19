@@ -2,7 +2,7 @@
 
 Detects ArUco (and AprilTag) markers in camera images with OpenCV and publishes them as
 `marker_msgs/MarkerDetection`, e.g. as input for `marker_ekf2d` or for the RViz2 displays of
-[marker_rviz_plugin](../marker_rviz_plugin). Only `marker_msgs` are published (and on request a debug image): no tf,
+[marker_rviz](../marker_rviz). Only `marker_msgs` are published (and on request a debug image): no tf,
 no `aruco_opencv_msgs`. It uses `cv::aruco::ArucoDetector` of the OpenCV `objdetect` module (OpenCV >= 4.7, no
 opencv_contrib).
 
