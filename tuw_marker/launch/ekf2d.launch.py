@@ -31,8 +31,8 @@
 Demo of the EKF self-localization on a recorded bag of the real robot p1a.
 
 Plays the bag p1a_2026-12-11_16-12-37_jpeg90, includes ekf_and_map.launch.py of marker_ekf2d
-(ekf2D with config/selfloc/ekf2d.yml and the marker map server with
-config/marker_server/playground-180x300.yml, both of marker_ekf2d) and starts rviz
+(ekf2D with config/marker_ekf2d/playground-180x300.yml and the marker map server with
+config/marker_server/playground-180x300.yml, copies in tuw_marker) and starts rviz
 (config/rviz/ekf2d.rviz of tuw_marker), all in the namespace p1a and on the bag time
 (use_sim_time).
 
@@ -105,12 +105,12 @@ delay_arg = DeclareLaunchArgument(
 )
 markers_file_arg = DeclareLaunchArgument(
     'markers_file',
-    default_value=os.path.join(SHARE, 'config', 'marker_server', 'playground-180x300.yml'),
+    default_value=os.path.join(DEMO_SHARE, 'config', 'marker_server', 'playground-180x300.yml'),
     description='markers file published by marker_server on marker/map',
 )
 params_file_arg = DeclareLaunchArgument(
     'params_file',
-    default_value=os.path.join(SHARE, 'config', 'selfloc', 'ekf2d.yml'),
+    default_value=os.path.join(DEMO_SHARE, 'config', 'marker_ekf2d', 'playground-180x300.yml'),
     description='parameter file of ekf2D',
 )
 rviz_arg = DeclareLaunchArgument(

@@ -30,13 +30,15 @@
 """
 Full EKF demo on a recorded bag of the real robot p1a: marker detection, map and self-localization.
 
+The config files are the copies in tuw_marker/config.
+
 Plays only the topics /clock, camera image and camera_info, robot_description, tf and tf_static of
 the bag p1a_2026-12-11_16-12-37_zstd (raw camera image, the recorded detections are not played)
 and starts, all in the namespace p1a and on the bag time (use_sim_time):
-  - aruco_detector of marker_aruco_opencv (config/marker_aruco_opencv/default.yml) on
-    camera/image_raw, publishes marker/detection and the debug image marker/image
+  - aruco_detector of marker_aruco_opencv (config/marker_aruco_opencv/playground-180x300.yml)
+    on camera/image_raw, publishes marker/detection and the debug image marker/image
   - marker_server and ekf2D, included with ekf_and_map.launch.py of marker_ekf2d
-    (config/marker_server/playground-180x300.yml, config/selfloc/ekf2d.yml)
+    (config/marker_server/playground-180x300.yml, config/marker_ekf2d/playground-180x300.yml)
   - rviz (config/rviz/ekf2d_full.rviz of tuw_marker)
 
 Usage:
@@ -82,7 +84,6 @@ BAG_TOPICS = [
 TF_REMAPPINGS = [('/tf', 'tf'), ('/tf_static', 'tf_static')]
 
 EKF_SHARE = get_package_share_path('marker_ekf2d')
-ARUCO_SHARE = get_package_share_path('marker_aruco_opencv')
 DEMO_SHARE = get_package_share_path('tuw_marker')
 
 
@@ -175,16 +176,17 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'aruco_params_file',
             default_value=os.path.join(
-                ARUCO_SHARE, 'config', 'marker_aruco_opencv', 'default.yml'),
+                DEMO_SHARE, 'config', 'marker_aruco_opencv', 'playground-180x300.yml'),
             description='parameter file of the aruco_detector'),
         DeclareLaunchArgument(
             'markers_file',
             default_value=os.path.join(
-                EKF_SHARE, 'config', 'marker_server', 'playground-180x300.yml'),
+                DEMO_SHARE, 'config', 'marker_server', 'playground-180x300.yml'),
             description='markers file published by marker_server on marker/map'),
         DeclareLaunchArgument(
             'ekf_params_file',
-            default_value=os.path.join(EKF_SHARE, 'config', 'selfloc', 'ekf2d.yml'),
+            default_value=os.path.join(
+                DEMO_SHARE, 'config', 'marker_ekf2d', 'playground-180x300.yml'),
             description='parameter file of ekf2D'),
         DeclareLaunchArgument(
             'rviz', default_value='true', choices=['true', 'false'],

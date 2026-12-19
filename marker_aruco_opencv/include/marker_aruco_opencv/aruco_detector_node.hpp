@@ -67,6 +67,7 @@ class ArucoDetectorNode : public rclcpp::Node
 {
 public:
   explicit ArucoDetectorNode(const rclcpp::NodeOptions & options = rclcpp::NodeOptions());
+  ~ArucoDetectorNode() override;
 
   /// detects the markers in a gray or bgr image, header is copied into the result,
   /// the detections are drawn into debug_image (bgr, same size as image) if it is not nullptr
@@ -77,11 +78,15 @@ private:
   void callback_image_compressed(const sensor_msgs::msg::CompressedImage::ConstSharedPtr msg);
   void callback_camera_info(const sensor_msgs::msg::CameraInfo::ConstSharedPtr msg);
   void process(const cv::Mat & image, const std_msgs::msg::Header & header);
+  /// true if the detections are drawn into a debug image (published or shown)
+  bool draw_debug_image() const {return publish_debug_image_ || open_debug_image_;}
 
   cv::aruco::ArucoDetector detector_;
   std::string marker_type_;
   bool image_is_rectified_;
   bool publish_debug_image_;
+  bool open_debug_image_;
+  std::string window_name_;     ///< OpenCV window of the debug image, the node name
   double marker_size_;          ///< [m]
   float distance_min_;
   float distance_max_;

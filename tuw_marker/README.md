@@ -1,7 +1,7 @@
 # tuw_marker
 
-Metapackage of the [tuw_marker](..) repository and its demos, Python only (launch files, rviz configs and a bag
-download).
+Metapackage of the [tuw_marker](..) repository and its demos, Python only (launch files, rviz configs, the config
+files of the demos and a bag download).
 
 ## Demos
 
@@ -26,7 +26,7 @@ ros2 launch tuw_marker ekf2d_full_demo.launch.py
 
 ## server.launch.py
 
-Starts `marker_server` with its [`config/marker_server/playground-180x300.yml`](../marker_server/config/marker_server/playground-180x300.yml)
+Starts `marker_server` with [`config/marker_server/playground-180x300.yml`](config/marker_server/playground-180x300.yml)
 and RViz2 ([`config/rviz/server.rviz`](config/rviz/server.rviz)) showing the markers on `/marker/map`:
 
 ```bash
@@ -40,7 +40,7 @@ ros2 launch tuw_marker server.launch.py markers_file:=/path/to/markers.yml
 
 [`launch/aruco_opencv.launch.py`](launch/aruco_opencv.launch.py) plays a bag of the real robot p1a
 (`/camera/image_raw`, `/camera/camera_info`, `/tf`, `/tf_static`), runs the `aruco_detector` of [marker_aruco_opencv](../marker_aruco_opencv) with its
-[`config/marker_aruco_opencv/default.yml`](../marker_aruco_opencv/config/marker_aruco_opencv/default.yml) (debug image
+[`config/marker_aruco_opencv/playground-180x300.yml`](config/marker_aruco_opencv/playground-180x300.yml) (debug image
 on) and RViz2 ([`config/rviz/aruco_opencv.rviz`](config/rviz/aruco_opencv.rviz)), on the bag time:
 
 ```bash
@@ -70,7 +70,8 @@ The demo in rviz: the known markers `#0` to `#7` of the playground, the robot at
 
 [`launch/ekf2d.launch.py`](launch/ekf2d.launch.py) plays the bag `p1a_2026-12-11_16-12-37_jpeg90`
 (the real robot p1a, 100 s), includes `ekf_and_map.launch.py` of [marker_ekf2d](../marker_ekf2d) (`ekf2D` with the
-parameters of its `config/selfloc/ekf2d.yml`, `marker_server` with its `config/marker_server/playground-180x300.yml`)
+parameters of [`config/marker_ekf2d/playground-180x300.yml`](config/marker_ekf2d/playground-180x300.yml), `marker_server` with
+[`config/marker_server/playground-180x300.yml`](config/marker_server/playground-180x300.yml))
 and starts rviz with [`config/rviz/ekf2d.rviz`](config/rviz/ekf2d.rviz).
 
 - Everything runs in the namespace `p1a`, with `/tf` and `/tf_static` remapped to the relative `p1a/tf` and
@@ -90,8 +91,8 @@ and starts rviz with [`config/rviz/ekf2d.rviz`](config/rviz/ekf2d.rviz).
 | `bag_url` | the shared Google Drive folder | folder with `<bag name>.tar`, downloaded if the bag is missing; `none` = no download |
 | `rate` | `1.0` | playback speed |
 | `delay` | `2.0` | [s] wait before the bag is played |
-| `params_file` | `config/selfloc/ekf2d.yml` of `marker_ekf2d` | parameter file of `ekf2D` |
-| `markers_file` | `config/marker_server/playground-180x300.yml` of `marker_ekf2d` | markers file published by `marker_server` on `marker/map` |
+| `params_file` | `config/marker_ekf2d/playground-180x300.yml` | parameter file of `ekf2D` |
+| `markers_file` | `config/marker_server/playground-180x300.yml` | markers file published by `marker_server` on `marker/map` |
 | `rviz` | `true` | start rviz |
 | `rviz_config` | `config/rviz/ekf2d.rviz` | rviz config file |
 | `initial_x`, `initial_y`, `initial_yaw` | empty | initial pose of the filter; overrides `params_file` if set |
@@ -110,7 +111,7 @@ plays the bag `p1a_2026-12-11_16-12-37_zstd` (the real robot p1a, 100 s, raw cam
 namespace `p1a` and on the bag time:
 
 - the `aruco_detector` of [marker_aruco_opencv](../marker_aruco_opencv) with its
-  [`config/marker_aruco_opencv/default.yml`](../marker_aruco_opencv/config/marker_aruco_opencv/default.yml), which
+  [`config/marker_aruco_opencv/playground-180x300.yml`](config/marker_aruco_opencv/playground-180x300.yml), which
   detects the markers in `p1a/camera/image_raw` and publishes them on `p1a/marker/detection` and the debug image on
   `p1a/marker/image`,
 - `marker_server` and `ekf2D`, included with `ekf_and_map.launch.py` of [marker_ekf2d](../marker_ekf2d), as in
@@ -130,11 +131,24 @@ player publishes it (`--clock`). The bag (1.4 GB) is downloaded on the first sta
 | `bag_url` | the shared Google Drive folder | folder with `<bag name>.tar`, downloaded if the bag is missing; `none` = no download |
 | `rate` | `1.0` | playback speed |
 | `delay` | `2.0` | [s] wait before the bag is played |
-| `aruco_params_file` | `config/marker_aruco_opencv/default.yml` of `marker_aruco_opencv` | parameter file of the `aruco_detector` |
-| `ekf_params_file` | `config/selfloc/ekf2d.yml` of `marker_ekf2d` | parameter file of `ekf2D` |
-| `markers_file` | `config/marker_server/playground-180x300.yml` of `marker_ekf2d` | markers file published by `marker_server` on `marker/map` |
+| `aruco_params_file` | `config/marker_aruco_opencv/playground-180x300.yml` | parameter file of the `aruco_detector` |
+| `ekf_params_file` | `config/marker_ekf2d/playground-180x300.yml` | parameter file of `ekf2D` |
+| `markers_file` | `config/marker_server/playground-180x300.yml` | markers file published by `marker_server` on `marker/map` |
 | `rviz` | `true` | start rviz |
 | `rviz_config` | `config/rviz/ekf2d_full.rviz` | rviz config file |
+
+## Config files
+
+The demos use copies of the config files of the marker_* packages, in [`config/`](config) of this package, one
+folder per package, named after the playground they are set up for (`playground-180x300.yml`). Change them here to
+try other parameters in the demos; the packages keep their own defaults.
+
+| File | Copy of | Used by |
+|---|---|---|
+| [`config/marker_server/playground-180x300.yml`](config/marker_server/playground-180x300.yml) | [marker_server](../marker_server/config/marker_server/playground-180x300.yml), [marker_ekf2d](../marker_ekf2d/config/marker_server/playground-180x300.yml) | `server`, `ekf2d`, `ekf2d_full_demo` |
+| [`config/marker_aruco_opencv/playground-180x300.yml`](config/marker_aruco_opencv/playground-180x300.yml) | [marker_aruco_opencv](../marker_aruco_opencv/config/marker_aruco_opencv/default.yml) | `aruco_opencv`, `ekf2d_full_demo` |
+| [`config/marker_ekf2d/playground-180x300.yml`](config/marker_ekf2d/playground-180x300.yml) | [marker_ekf2d](../marker_ekf2d/config/marker_ekf2d/ekf2d.yml) | `ekf2d`, `ekf2d_full_demo` |
+| [`config/rviz/`](config/rviz) | (only here) | rviz of all demos |
 
 ## Bags
 

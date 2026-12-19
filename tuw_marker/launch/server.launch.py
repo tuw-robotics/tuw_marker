@@ -30,7 +30,8 @@
 """
 Demo: publish a marker map with marker_server and show it in RViz2.
 
-Includes marker_map.launch.py of marker_server with its config/marker_server/playground-180x300.yml
+Includes marker_map.launch.py of marker_server with config/marker_server/playground-180x300.yml
+(copy in tuw_marker)
 and starts rviz (config/rviz/server.rviz of tuw_marker). No bag is needed.
 
 Usage:
@@ -50,9 +51,10 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     share = get_package_share_path('marker_server')
-    default_markers = os.path.join(share, 'config', 'marker_server', 'playground-180x300.yml')
-    default_rviz = os.path.join(
-        get_package_share_path('tuw_marker'), 'config', 'rviz', 'server.rviz')
+    demo_share = get_package_share_path('tuw_marker')
+    default_markers = os.path.join(
+        demo_share, 'config', 'marker_server', 'playground-180x300.yml')
+    default_rviz = os.path.join(demo_share, 'config', 'rviz', 'server.rviz')
     return LaunchDescription([
         DeclareLaunchArgument(
             'markers_file', default_value=default_markers,

@@ -32,7 +32,8 @@ Demo: ArUco marker detection on a recorded bag of the real robot p1a, shown in R
 
 Plays the bag 2026-12-11_16-12-37_camera_10s_zstd (first 10 s, camera image, camera_info,
 tf of p1a, topics without namespace: /camera/image_raw, /camera/camera_info, /tf, /tf_static),
-starts the aruco_detector of marker_aruco_opencv with its config/marker_aruco_opencv/default.yml
+starts the aruco_detector of marker_aruco_opencv with
+config/marker_aruco_opencv/playground-180x300.yml (copy in tuw_marker)
 and rviz (config/rviz/aruco_opencv.rviz of tuw_marker), all on the bag time
 (use_sim_time).
 
@@ -61,7 +62,6 @@ from tuw_marker.rosbag_download import BAG_FOLDER_URL, default_bag_dir, ensure_b
 PACKAGE = 'marker_aruco_opencv'  # the detector
 DEFAULT_BAG = '2026-12-11_16-12-37_camera_10s_zstd'
 
-SHARE = get_package_share_path(PACKAGE)
 DEMO_SHARE = get_package_share_path('tuw_marker')
 
 
@@ -121,7 +121,8 @@ def generate_launch_description():
             description='[s] wait before the bag is played, so the detector and rviz are up'),
         DeclareLaunchArgument(
             'params_file',
-            default_value=os.path.join(SHARE, 'config', PACKAGE, 'default.yml'),
+            default_value=os.path.join(
+                DEMO_SHARE, 'config', PACKAGE, 'playground-180x300.yml'),
             description='parameter file of the aruco_detector'),
         DeclareLaunchArgument(
             'rviz', default_value='true', choices=['true', 'false'],

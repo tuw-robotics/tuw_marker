@@ -1,6 +1,6 @@
 # Parameters of the marker_ekf2d node ekf2D
 #
-#   ros2 run marker_ekf2d ekf2D --ros-args --params-file config/selfloc/ekf2d.yml
+#   ros2 run marker_ekf2d ekf2D --ros-args --params-file config/marker_ekf2d/ekf2d.yml
 #
 # "/**" matches the node in any namespace and with any name.
 # The values are the defaults of the node. Parameters marked (startup only) are read once,
