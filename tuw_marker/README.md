@@ -3,16 +3,10 @@
 Metapackage of the [tuw_marker](..) repository and its demos, Python only (launch files, rviz configs and a bag
 download).
 
-- **Metapackage:** it depends on all `marker_*` packages, so `colcon build --packages-up-to tuw_marker` or
-  `rosdep install` for it brings the whole repository.
-- **Demos:** the other packages hold the nodes and their configs, this package puts them together with RViz2 and
-  recorded bags of the real robot p1a.
+## Demos
 
-| Launch file | Shows | Bag |
-|---|---|---|
-| [`server.launch.py`](launch/server.launch.py) | the marker map of [marker_server](../marker_server) | none |
-| [`aruco_opencv.launch.py`](launch/aruco_opencv.launch.py) | ArUco detection with [marker_aruco_opencv](../marker_aruco_opencv) | `2026-12-11_16-12-37_camera_10s_zstd` (119 MB) |
-| [`ekf2d.launch.py`](launch/ekf2d.launch.py) | EKF self-localization with [marker_ekf2d](../marker_ekf2d) | `p1a_2026-12-11_16-12-37_jpeg90` (377 MB) |
+tuw_marker holds demos for the marker_* package collection using bag files. 
+The bag files are not stored on GitHub and need to be downloaded because they are too big to host on GitHub, see [Bags](#bags).
 
 ```bash
 colcon build --packages-up-to tuw_marker   # all packages of the repository
@@ -22,25 +16,11 @@ ros2 launch tuw_marker aruco_opencv.launch.py
 ros2 launch tuw_marker ekf2d.launch.py
 ```
 
-## Bags
-
-The bags are not in git. They are in a
-[shared Google Drive folder](https://drive.google.com/drive/folders/1WO_m5T_iMdLxNYM4qXDlnpnwY6goz-9W), each as
-`<bag name>.tar` (a tar of the bag folder). If the bag of a demo is missing, the launch file downloads and extracts
-it into `~/.ros/tuw_marker/rosbag` (`$ROS_HOME/tuw_marker/rosbag`), outside of the install folder, so it is
-downloaded once and kept after a rebuild.
-
-- [`tuw_marker/rosbag_download.py`](tuw_marker/rosbag_download.py) does the download with the Python standard
-  library only (no `gdown`): the file list comes from the embedded folder view of the shared folder, the file is
-  downloaded with `confirm=t`, which skips the virus scan page of large files.
-- Launch arguments of the bag demos: `bag` (bag folder, default in `~/.ros/tuw_marker/rosbag`) and `bag_url`
-  (shared folder, `bag_url:=none` turns the download off).
-- Download without a demo, or list the bags of the folder:
-
-```bash
-ros2 run tuw_marker download_bag p1a_2026-12-11_16-12-37_jpeg90
-ros2 run tuw_marker download_bag --list
-```
+| Launch file | Shows | Bag |
+|---|---|---|
+| [`server.launch.py`](launch/server.launch.py) | the marker map of [marker_server](../marker_server) | none |
+| [`aruco_opencv.launch.py`](launch/aruco_opencv.launch.py) | ArUco detection with [marker_aruco_opencv](../marker_aruco_opencv) | `2026-12-11_16-12-37_camera_10s_zstd` (119 MB) |
+| [`ekf2d.launch.py`](launch/ekf2d.launch.py) | EKF self-localization with [marker_ekf2d](../marker_ekf2d) | `p1a_2026-12-11_16-12-37_jpeg90` (377 MB) |
 
 ## server.launch.py
 
@@ -81,8 +61,8 @@ ros2 launch tuw_marker ekf2d.launch.py
 ros2 launch tuw_marker ekf2d.launch.py rate:=0.5
 ```
 
-![ekf2D demo in rviz](../marker_ekf2d/res/sreenshot_ekf2d_playground00.png)
-![ekf2D demo in rviz](../marker_ekf2d/res/sreenshot_ekf2d_playground01.png)
+![ekf2D demo in rviz](../marker_ekf2d/res/screenshot_ekf2d_playground00.png)
+![ekf2D demo in rviz](../marker_ekf2d/res/screenshot_ekf2d_playground01.png)
 
 The demo in rviz: the known markers `#0` to `#7` of the playground, the robot at its estimated pose
 (`Robot on Map (Selfloc)`), the marker detections and the camera image of the bag.
@@ -114,6 +94,26 @@ and starts rviz with [`config/rviz/ekf2d.rviz`](config/rviz/ekf2d.rviz).
 | `rviz` | `true` | start rviz |
 | `rviz_config` | `config/rviz/ekf2d.rviz` | rviz config file |
 | `initial_x`, `initial_y`, `initial_yaw` | empty | initial pose of the filter; overrides `params_file` if set |
+
+## Bags
+
+The bags are not in git. They are in a
+[shared Google Drive folder](https://drive.google.com/drive/folders/1WO_m5T_iMdLxNYM4qXDlnpnwY6goz-9W), each as
+`<bag name>.tar` (a tar of the bag folder). If the bag of a demo is missing, the launch file downloads and extracts
+it into `~/.ros/tuw_marker/rosbag` (`$ROS_HOME/tuw_marker/rosbag`), outside of the install folder, so it is
+downloaded once and kept after a rebuild.
+
+- [`tuw_marker/rosbag_download.py`](tuw_marker/rosbag_download.py) does the download with the Python standard
+  library only (no `gdown`): the file list comes from the embedded folder view of the shared folder, the file is
+  downloaded with `confirm=t`, which skips the virus scan page of large files.
+- Launch arguments of the bag demos: `bag` (bag folder, default in `~/.ros/tuw_marker/rosbag`) and `bag_url`
+  (shared folder, `bag_url:=none` turns the download off).
+- Download without a demo, or list the bags of the folder:
+
+```bash
+ros2 run tuw_marker download_bag p1a_2026-12-11_16-12-37_jpeg90
+ros2 run tuw_marker download_bag --list
+```
 
 ## License
 
