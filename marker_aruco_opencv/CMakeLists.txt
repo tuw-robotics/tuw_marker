@@ -45,11 +45,6 @@ install(DIRECTORY config launch
   DESTINATION share/${PROJECT_NAME}
 )
 
-# the bags are large and not in git: share/<package>/rosbag is a link to the rosbag folder of the source,
-# the bag of demo.launch.py has to be placed there (see README.md)
-install(CODE "execute_process(COMMAND \${CMAKE_COMMAND} -E create_symlink
-  ${CMAKE_CURRENT_SOURCE_DIR}/rosbag \$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/share/${PROJECT_NAME}/rosbag)")
-
 install(TARGETS aruco_detector_node
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib

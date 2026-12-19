@@ -7,10 +7,10 @@ available as a C++ library for other packages.
 ## Demo
 
 Starts the node with [`config/marker_server/playground-180x300.yml`](config/marker_server/playground-180x300.yml) and RViz2 showing the
-markers on `/marker/map`:
+markers on `/marker/map` (package [tuw_marker](../tuw_marker)):
 
 ```bash
-ros2 launch marker_server demo.launch.py
+ros2 launch tuw_marker server.launch.py
 ```
 
 ![RViz2 showing the marker map of playground-180x300.yml](res/screenshot_rviz_marker_server.jpg)

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tuw_marker</name>
+  <version>1.0.0</version>
+  <description>Metapackage of the tuw_marker repository (depends on all marker_ packages) with the demos: marker map, ArUco detection and EKF self-localization on recorded bags of the real robot p1a, with RViz2; the bags are downloaded on demand</description>
+  <maintainer email="markus.bader@tuwien.ac.at">Markus Bader</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <url type="repository">https://github.com/tuw-robotics/tuw_marker</url>
+  <url type="bugtracker">https://github.com/tuw-robotics/tuw_marker/issues</url>
+
+  <!-- metapackage: all packages of the repository -->
+  <exec_depend>marker_aruco_opencv</exec_depend>
+  <exec_depend>marker_ekf2d</exec_depend>
+  <exec_depend>marker_msgs</exec_depend>
+  <exec_depend>marker_rviz_plugin</exec_depend>
+  <exec_depend>marker_server</exec_depend>
+  <exec_depend>marker_visualization</exec_depend>
+
+  <!-- demos -->
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2bag</exec_depend>
+  <exec_depend>rosbag2_storage_mcap</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <!-- rviz camera display of the jpeg bag of ekf2d.launch.py -->
+  <exec_depend>compressed_image_transport</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

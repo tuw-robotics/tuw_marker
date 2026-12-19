@@ -8,26 +8,15 @@ opencv_contrib).
 
 ## Demo
 
-Plays a bag of the real robot p1a (`/camera/image_raw`, `/camera/camera_info`, `/tf`, `/tf_static`), runs the
-detector with the parameters of [`config/marker_aruco_opencv/default.yml`](config/marker_aruco_opencv/default.yml)
-(debug image on) and RViz2 ([`config/rviz/demo.rviz`](config/rviz/demo.rviz)), on the bag time:
-
 ```bash
-ros2 launch marker_aruco_opencv demo.launch.py
-ros2 launch marker_aruco_opencv demo.launch.py rate:=0.5
-ros2 launch marker_aruco_opencv demo.launch.py bag:=/path/to/other_bag
-ros2 launch marker_aruco_opencv demo.launch.py params_file:=/path/to/aruco_detector.yml
+ros2 launch tuw_marker aruco_opencv.launch.py
 ```
 
 ![RViz2 with the detected markers in 3D, as overlay of the camera image and the debug image marker/image](res/screenshot_marker_aruco_opencv.png)
 
-RViz2 shows the detections (`marker/detection`) in 3D and as overlay of the camera image, and the debug image
-(`marker/image`). The bag `2026-12-11_16-12-37_camera_10s_zstd` (first 10 s, 119 MB, zstd compressed mcap) is not in git. If it
-is missing, the launch file downloads `2026-12-11_16-12-37_camera_10s_zstd.tar` from the
-[shared Google Drive folder](https://drive.google.com/drive/folders/1WO_m5T_iMdLxNYM4qXDlnpnwY6goz-9W)
-(argument `bag_url`, `bag_url:=none` turns the download off) and extracts it into [`rosbag/`](rosbag). The install
-folder links `share/marker_aruco_opencv/rosbag` to this folder, so the bag is downloaded once, not copied, and kept
-after a rebuild.
+The demo (package [tuw_marker](../tuw_marker)) plays a camera bag of the real robot p1a and runs the detector with
+[`config/marker_aruco_opencv/default.yml`](config/marker_aruco_opencv/default.yml) and rviz. The bag is downloaded on
+the first start. See [tuw_marker](../tuw_marker/README.md#aruco_opencvlaunchpy) for the details.
 
 ## Node `aruco_detector`
 

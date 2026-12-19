@@ -10,46 +10,15 @@ The node estimates the pose of `base_link` in `map`. It publishes this pose on a
 ## Demo with a recorded bag
 
 ```bash
-ros2 launch marker_ekf2d demo.launch.py
-ros2 launch marker_ekf2d demo.launch.py rate:=0.5
+ros2 launch tuw_marker ekf2d.launch.py
 ```
 
 ![ekf2D demo in rviz](res/sreenshot_ekf2d_playground00.png)
 ![ekf2D demo in rviz](res/sreenshot_ekf2d_playground01.png)
 
-The demo in rviz: the known markers `#0` to `#7` of the playground, the robot at its estimated pose
-(`Robot on Map (Selfloc)`), the marker detections and the camera image of the bag.
-
-[`launch/demo.launch.py`](launch/demo.launch.py) plays the bag `config/rosbag/p1a_2026-12-11_16-12-37_jpeg90`
-(the real robot p1a, 100 s), includes `ekf_and_map.launch.py` (`ekf2D` with the parameters of `config/selfloc/ekf2d.yml`, `marker_server` with
-`config/marker_server/playground-180x300.yml`) and starts rviz with `config/rviz/default.rviz`.
-
-- Everything runs in the namespace `p1a`, with `/tf` and `/tf_static` remapped to the relative `p1a/tf` and
-  `p1a/tf_static`, as in the bag.
-- All nodes use the bag time (`use_sim_time`). The bag has no `/clock`, so the player publishes it (`--clock`).
-- The bag already holds the marker detections. They were recorded on `p1a/marker`; the player remaps them to
-  `p1a/marker/detection`. No aruco tracker is needed. The camera image
-  is jpeg compressed (`p1a/camera/image_raw/compressed`); the rviz camera display uses the `compressed`
-  transport.
-- The player starts after `delay` (2 s), so `ekf2D` and rviz don't miss `tf_static` and the first markers.
-- The bag is not in git. If it is missing, the launch file downloads `<bag name>.tar` (377 MB) from the
-  [shared Google Drive folder](https://drive.google.com/drive/folders/1WO_m5T_iMdLxNYM4qXDlnpnwY6goz-9W) (`bag_url`)
-  and extracts it into `config/rosbag/`. It uses only the Python standard library, no `gdown`. In the install
-  folder `share/marker_ekf2d/config/rosbag` is a link to `config/rosbag` of the source, so the bag is downloaded
-  once and kept after a rebuild.
-
-| Argument | Default | Description |
-|---|---|---|
-| `namespace` | `p1a` | namespace of `ekf2D`, rviz and the bag topics (other values remap the bag topics) |
-| `bag` | the bag in `config/rosbag/` | bag to play |
-| `bag_url` | the shared Google Drive folder | folder with `<bag name>.tar`, downloaded if the bag is missing; `none` = no download |
-| `rate` | `1.0` | playback speed |
-| `delay` | `2.0` | [s] wait before the bag is played |
-| `params_file` | `config/selfloc/ekf2d.yml` | parameter file of `ekf2D` |
-| `markers_file` | `config/marker_server/playground-180x300.yml` | markers file published by `marker_server` on `marker/map` |
-| `rviz` | `true` | start rviz |
-| `rviz_config` | `config/rviz/default.rviz` | rviz config file |
-| `initial_x`, `initial_y`, `initial_yaw` | empty | initial pose of the filter; overrides `params_file` if set |
+The demo (package [tuw_marker](../tuw_marker)) plays a bag of the real robot p1a with `ekf2D`, `marker_server`
+([`launch/ekf_and_map.launch.py`](launch/ekf_and_map.launch.py)) and rviz. The bag is downloaded on the first
+start. See [tuw_marker](../tuw_marker/README.md#ekf2dlaunchpy) for the details and arguments.
 
 ## Build
 
@@ -169,7 +138,7 @@ Write small numbers without exponent notation, e.g. `0.000000001`, not `1e-9`. O
 
 The node reads the known markers from `marker/map`. The `marker_server` package publishes them from a markers
 file, see [marker_server](../marker_server). [config/marker_server/playground-180x300.yml](config/marker_server/playground-180x300.yml)
-holds the markers of the real 1.80 m x 3.00 m playground (same file as in `marker_server`) and is used by the demo launch file.
+holds the markers of the real 1.80 m x 3.00 m playground (same file as in `marker_server`) and is the default of `ekf_and_map.launch.py` and of the demo.
 
 ```yaml
 frame_id: "map"

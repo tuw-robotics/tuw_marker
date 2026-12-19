@@ -41,7 +41,7 @@ ros2 launch marker_ekf2d ekf_and_map.launch.py namespace:=p1a detection_topic:=m
     initial_x:=-1.0
 
 tf and tf_static are relative topics in the namespace (<namespace>/tf, <namespace>/tf_static).
-Used by demo.launch.py.
+Used by ekf2d.launch.py of tuw_marker.
 """
 
 import os
