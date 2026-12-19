@@ -76,7 +76,7 @@ markers_file_arg = DeclareLaunchArgument(
 )
 params_file_arg = DeclareLaunchArgument(
     'params_file',
-    default_value=os.path.join(SHARE, 'config', 'selfloc', 'ekf2d.yml'),
+    default_value=os.path.join(SHARE, 'config', 'marker_ekf2d', 'ekf2d.yml'),
     description='parameter file of ekf2D',
 )
 detection_topic_arg = DeclareLaunchArgument(

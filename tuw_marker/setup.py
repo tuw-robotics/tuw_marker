@@ -13,6 +13,12 @@ setup(
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
         ('share/' + package_name + '/config/rviz', glob('config/rviz/*.rviz')),
+        # copies of the config files of the marker_* packages used by the demos
+        ('share/' + package_name + '/config/marker_server',
+         glob('config/marker_server/*.yml')),
+        ('share/' + package_name + '/config/marker_aruco_opencv',
+         glob('config/marker_aruco_opencv/*.yml')),
+        ('share/' + package_name + '/config/marker_ekf2d', glob('config/marker_ekf2d/*.yml')),
     ],
     install_requires=['setuptools'],
     extras_require={

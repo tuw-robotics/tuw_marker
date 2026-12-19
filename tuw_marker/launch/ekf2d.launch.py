@@ -31,8 +31,8 @@
 Demo of the EKF self-localization on a recorded bag of the real robot p1a.
 
 Plays the bag p1a_2026-12-11_16-12-37_jpeg90, includes ekf_and_map.launch.py of marker_ekf2d
-(ekf2D with config/selfloc/ekf2d.yml and the marker map server with
-config/marker_server/playground-180x300.yml, both of marker_ekf2d) and starts rviz
+(ekf2D with config/marker_ekf2d/playground-180x300.yml and the marker map server with
+config/marker_server/playground-180x300.yml, copies in tuw_marker) and starts rviz
 (config/rviz/ekf2d.rviz of tuw_marker), all in the namespace p1a and on the bag time
 (use_sim_time).
 
@@ -44,7 +44,7 @@ ros2 launch tuw_marker ekf2d.launch.py params_file:=/path/to/ekf2d.yml initial_x
 ros2 launch tuw_marker ekf2d.launch.py bag_url:=none   # no download
 
 If the bag is missing, <bag name>.tar is downloaded from the shared Google Drive folder bag_url
-and extracted next to the bag path, by default into ~/.ros/tuw_marker/rosbag
+and extracted next to the bag path, by default into rosbag/ of the tuw_marker source package
 (see tuw_marker/rosbag_download.py).
 
 The bag holds the detected markers (p1a/marker, played on p1a/marker/detection), odometry and
@@ -105,12 +105,12 @@ delay_arg = DeclareLaunchArgument(
 )
 markers_file_arg = DeclareLaunchArgument(
     'markers_file',
-    default_value=os.path.join(SHARE, 'config', 'marker_server', 'playground-180x300.yml'),
+    default_value=os.path.join(DEMO_SHARE, 'config', 'marker_server', 'playground-180x300.yml'),
     description='markers file published by marker_server on marker/map',
 )
 params_file_arg = DeclareLaunchArgument(
     'params_file',
-    default_value=os.path.join(SHARE, 'config', 'selfloc', 'ekf2d.yml'),
+    default_value=os.path.join(DEMO_SHARE, 'config', 'marker_ekf2d', 'playground-180x300.yml'),
     description='parameter file of ekf2D',
 )
 rviz_arg = DeclareLaunchArgument(

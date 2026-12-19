@@ -14,7 +14,6 @@ ros2 launch tuw_marker ekf2d.launch.py
 ```
 
 ![ekf2D demo in rviz](res/screenshot_ekf2d_playground00.png)
-![ekf2D demo in rviz](res/screenshot_ekf2d_playground01.png)
 
 The demo (package [tuw_marker](../tuw_marker)) plays a bag of the real robot p1a with `ekf2D`, `marker_server`
 ([`launch/ekf_and_map.launch.py`](launch/ekf_and_map.launch.py)) and rviz. The bag is downloaded on the first
@@ -36,7 +35,7 @@ ros2 run marker_ekf2d ekf2D --ros-args \
 ```
 
 - Set `use_sim_time:=true` when running with Gazebo.
-- All parameters with their defaults are in [`config/selfloc/ekf2d.yml`](config/selfloc/ekf2d.yml); load a copy with
+- All parameters with their defaults are in [`config/marker_ekf2d/ekf2d.yml`](config/marker_ekf2d/ekf2d.yml); load a copy with
   `--params-file <file>`.
 - Set the initial pose close to the robot's real start pose. The values above match the tmux defaults `x1`, `y1` and `yaw1`.
 - The node is also a component (`marker_ekf2d::EKF2DNode`), so it can be loaded into a component container.
@@ -69,7 +68,7 @@ which publishes `markers_file` on `marker/map`. `/tf` and `/tf_static` are remap
 | `namespace` | empty | namespace of both nodes |
 | `use_sim_time` | `false` | use `/clock` (simulation or bag playback) |
 | `markers_file` | `config/marker_server/playground-180x300.yml` | markers file published by `marker_server` on `marker/map` |
-| `params_file` | `config/selfloc/ekf2d.yml` | parameter file of `ekf2D` |
+| `params_file` | `config/marker_ekf2d/ekf2d.yml` | parameter file of `ekf2D` |
 | `detection_topic` | `marker/detection` | detections read by `ekf2D`; `marker` for `aruco_tracker` |
 | `initial_x`, `initial_y`, `initial_yaw` | empty | initial pose of the filter; overrides `params_file` if set |
 
