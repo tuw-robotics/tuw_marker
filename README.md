@@ -37,6 +37,7 @@ The demos of the other packages are in [tuw_marker](tuw_marker/README.md):
 ros2 launch tuw_marker server.launch.py         # marker map
 ros2 launch tuw_marker aruco_opencv.launch.py   # ArUco detection on a camera bag
 ros2 launch tuw_marker ekf2d.launch.py          # EKF self-localization on a bag
+ros2 launch tuw_marker ekf2d_full_demo.launch.py   # ArUco detection + EKF on the raw camera bag
 ```
 
 Publish a marker map from a YAML file (see [marker_server](marker_server/README.md) for the file format):

@@ -36,8 +36,10 @@ The folder ("anyone with the link") holds each bag as <bag name>.tar, a tar of t
 - the files of the folder are read from its embedded folder view (plain html, no login or API key),
 - a file is downloaded with confirm=t, which skips the virus scan page of large files.
 
-The bags are kept in $ROS_HOME/tuw_marker/rosbag (default ~/.ros/tuw_marker/rosbag), outside of
-the install folder, so a download survives a rebuild.
+The bags are kept in the folder rosbag/ of the tuw_marker source package. This needs
+colcon build --symlink-install (the installed Python package links to the source); otherwise
+they go to $ROS_HOME/tuw_marker/rosbag (default ~/.ros/tuw_marker/rosbag), never into the
+install folder, so a download survives a rebuild.
 
 Usage:
 ros2 run tuw_marker download_bag p1a_2026-12-11_16-12-37_jpeg90
@@ -58,7 +60,17 @@ USER_AGENT = {'User-Agent': 'Mozilla/5.0'}
 
 
 def default_bag_dir():
-    """Folder of the downloaded bags: $ROS_HOME/tuw_marker/rosbag, default ~/.ros/..."""
+    """
+    Folder of the downloaded bags: rosbag/ of the tuw_marker source package.
+
+    With colcon --symlink-install this module is used from the source package
+    (<package>/tuw_marker/rosbag_download.py), so <package>/rosbag is found next to package.xml.
+    Without symlink-install the module lies in the install space, then the bags go to
+    $ROS_HOME/tuw_marker/rosbag (default ~/.ros/tuw_marker/rosbag), outside of the install folder.
+    """
+    package_dir = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.path.isfile(os.path.join(package_dir, 'package.xml')):
+        return os.path.join(package_dir, 'rosbag')
     ros_home = os.environ.get('ROS_HOME', os.path.join(os.path.expanduser('~'), '.ros'))
     return os.path.join(ros_home, 'tuw_marker', 'rosbag')
 

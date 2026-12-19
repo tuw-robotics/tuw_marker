@@ -14,7 +14,6 @@ ros2 launch tuw_marker ekf2d.launch.py
 ```
 
 ![ekf2D demo in rviz](res/screenshot_ekf2d_playground00.png)
-![ekf2D demo in rviz](res/screenshot_ekf2d_playground01.png)
 
 The demo (package [tuw_marker](../tuw_marker)) plays a bag of the real robot p1a with `ekf2D`, `marker_server`
 ([`launch/ekf_and_map.launch.py`](launch/ekf_and_map.launch.py)) and rviz. The bag is downloaded on the first

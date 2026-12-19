@@ -44,7 +44,7 @@ ros2 launch tuw_marker aruco_opencv.launch.py params_file:=/path/to/aruco_detect
 ros2 launch tuw_marker aruco_opencv.launch.py bag_url:=none   # no download
 
 If the bag is missing, <bag name>.tar is downloaded from the shared Google Drive folder bag_url
-and extracted next to the bag path, by default into ~/.ros/tuw_marker/rosbag
+and extracted next to the bag path, by default into rosbag/ of the tuw_marker source package
 (see tuw_marker/rosbag_download.py).
 """
 
