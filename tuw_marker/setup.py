@@ -15,6 +15,11 @@ setup(
         ('share/' + package_name + '/config/rviz', glob('config/rviz/*.rviz')),
     ],
     install_requires=['setuptools'],
+    extras_require={
+        'test': [
+            'pytest',
+        ],
+    },
     zip_safe=True,
     maintainer='Markus Bader',
     maintainer_email='markus.bader@tuwien.ac.at',

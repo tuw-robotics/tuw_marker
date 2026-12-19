@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>marker_visualization</name>
-  <version>0.0.0</version>
+  <version>1.0.0</version>
   <description>Visualization of self-localization results (e.g. the pose of marker_ekf2d) in a MathGL window</description>
   <maintainer email="markus.bader@tuwien.ac.at">Markus Bader</maintainer>
   <license>BSD-3-Clause</license>
@@ -15,7 +15,9 @@
   <depend>rclcpp</depend>
   <depend>rclcpp_components</depend>
   <depend>geometry_msgs</depend>
-  <!-- plot window: MathGL has no rosdep key, install it with apt install libmgl-dev -->
+  <!-- plot window: MathGL with FLTK. libmgl-dev is not yet in ros/rosdistro (PR pending); until then it
+       comes from rosdep/local.yaml of root-release (make rosdep) or apt install libmgl-dev -->
+  <depend>libmgl-dev</depend>
   <depend>libfltk-dev</depend>
 
   <test_depend>ament_lint_auto</test_depend>
