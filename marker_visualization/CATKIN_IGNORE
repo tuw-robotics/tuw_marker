@@ -1,0 +1,3 @@
+marker_visualization is not released yet: it needs the rosdep key libmgl-dev (MathGL),
+which is not in ros/rosdistro yet. Only in the release branches (lyrical, rolling);
+the devel branches build it.

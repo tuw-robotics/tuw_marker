@@ -16,7 +16,7 @@
   <exec_depend>marker_msgs</exec_depend>
   <exec_depend>marker_rviz_plugin</exec_depend>
   <exec_depend>marker_server</exec_depend>
-  <exec_depend>marker_visualization</exec_depend>
+  <!-- marker_visualization: not released yet (needs the rosdep key libmgl-dev) -->
 
   <!-- demos -->
   <exec_depend>ament_index_python</exec_depend>
