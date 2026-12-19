@@ -19,7 +19,7 @@ Visualization Manager:
       Plane Cell Count: 10
       Reference Frame: <Fixed Frame>
       Value: true
-    - Class: marker_rviz_plugin/MarkerWithCovarianceArray
+    - Class: marker_rviz/MarkerWithCovarianceArray
       Color Label: 170; 170; 170
       Enabled: true
       Marker Size: 0.15
