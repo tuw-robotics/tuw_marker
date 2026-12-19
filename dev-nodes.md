@@ -8,12 +8,13 @@ on the release branches.
 
 | Branch | marker_visualization |
 |---|---|
-| `lyrical`, `rolling` | not released: `marker_visualization/CATKIN_IGNORE`, and the metapackage `tuw_marker` has no `exec_depend` on it |
+| `lyrical`, `rolling` | not released: `marker_visualization/COLCON_IGNORE`, and the metapackage `tuw_marker` has no `exec_depend` on it |
 | `lyrical-devel`, `rolling-devel` | active, built and tested |
 
-`CATKIN_IGNORE` hides the package from bloom and colcon alike (`COLCON_IGNORE` would hide it from colcon only).
+`COLCON_IGNORE` hides the package from colcon and from bloom alike (bloom finds packages with catkin_pkg, which
+skips `AMENT_IGNORE`, `CATKIN_IGNORE` and `COLCON_IGNORE`).
 
-When merging the devel branches into the release branches, keep the commit that adds `CATKIN_IGNORE` and
+When merging the devel branches into the release branches, keep the commit that adds `COLCON_IGNORE` and
 removes the `exec_depend`.
 
 ### Until the rosdep key exists
@@ -26,6 +27,6 @@ removes the `exec_depend`.
 
 On `lyrical` and `rolling`:
 
-1. Delete `marker_visualization/CATKIN_IGNORE`.
+1. Delete `marker_visualization/COLCON_IGNORE`.
 2. Add `<exec_depend>marker_visualization</exec_depend>` to `tuw_marker/package.xml` again.
 3. Build and test, then release a new version with bloom.
