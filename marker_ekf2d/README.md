@@ -45,8 +45,8 @@ ros2 run marker_ekf2d ekf2D --ros-args \
   [marker_server](../marker_server) package (`ros2 run marker_server marker_server --ros-args -p markers_file:=<file>`). Until the first map
   arrives, the filter only follows the odometry.
 - A marker detector publishing `marker_msgs/MarkerDetection` on `marker/detection`, e.g. `aruco_detector` of
-  [marker_aruco_opencv](../marker_aruco_opencv), or `aruco_tracker` from `ros_aruco_opencv`. The tracker publishes on
-  `marker`, so remap: `-r marker/detection:=marker`.
+  [marker_aruco_opencv](../marker_aruco_opencv). Detections on another topic need a remap, e.g.
+  `-r marker/detection:=marker`.
 - The tf `odom -> base_link`, e.g. from the `diff_drive_controller`.
 - The tf from `base_link` to the camera frame, from the `robot_state_publisher`.
 
@@ -57,7 +57,7 @@ ros2 run marker_ekf2d ekf2D --ros-args \
 ## Launch ekf2D with its marker map
 
 ```bash
-ros2 launch marker_ekf2d ekf_and_map.launch.py namespace:=p1a detection_topic:=marker
+ros2 launch marker_ekf2d ekf_and_map.launch.py namespace:=p1a use_sim_time:=true
 ```
 
 [`launch/ekf_and_map.launch.py`](launch/ekf_and_map.launch.py) starts `ekf2D` and `marker_server`,
@@ -69,7 +69,7 @@ which publishes `markers_file` on `marker/map`. `/tf` and `/tf_static` are remap
 | `use_sim_time` | `false` | use `/clock` (simulation or bag playback) |
 | `markers_file` | `config/marker_server/playground-180x300.yml` | markers file published by `marker_server` on `marker/map` |
 | `params_file` | `config/marker_ekf2d/ekf2d.yml` | parameter file of `ekf2D` |
-| `detection_topic` | `marker/detection` | detections read by `ekf2D`; `marker` for `aruco_tracker` |
+| `detection_topic` | `marker/detection` | detections read by `ekf2D`, e.g. `marker` for detections on another topic |
 | `initial_x`, `initial_y`, `initial_yaw` | empty | initial pose of the filter; overrides `params_file` if set |
 
 ## Interfaces
