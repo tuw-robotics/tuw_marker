@@ -9,12 +9,12 @@ on the release branches.
 | Branch | marker_visualization |
 |---|---|
 | `lyrical`, `rolling` | not released: `marker_visualization/COLCON_IGNORE`, and the metapackage `tuw_marker` has no `exec_depend` on it |
-| `lyrical-devel`, `rolling-devel` | active, built and tested |
+| `rolling-devel` (development branch for lyrical and rolling) | active, built and tested |
 
 `COLCON_IGNORE` hides the package from colcon and from bloom alike (bloom finds packages with catkin_pkg, which
 skips `AMENT_IGNORE`, `CATKIN_IGNORE` and `COLCON_IGNORE`).
 
-When merging the devel branches into the release branches, keep the commit that adds `COLCON_IGNORE` and
+When merging `rolling-devel` into the release branches `lyrical` and `rolling`, keep the commit that adds `COLCON_IGNORE` and
 removes the `exec_depend`.
 
 ### Until the rosdep key exists
