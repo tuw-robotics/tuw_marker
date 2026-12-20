@@ -37,8 +37,7 @@ marker_server (package marker_server) publishes the known markers of markers_fil
 Usage:
 ros2 launch marker_ekf2d ekf_and_map.launch.py
 ros2 launch marker_ekf2d ekf_and_map.launch.py namespace:=p1a use_sim_time:=true
-ros2 launch marker_ekf2d ekf_and_map.launch.py namespace:=p1a detection_topic:=marker \
-    initial_x:=-1.0
+ros2 launch marker_ekf2d ekf_and_map.launch.py namespace:=p1a initial_x:=-1.0
 
 tf and tf_static are relative topics in the namespace (<namespace>/tf, <namespace>/tf_static).
 Used by ekf2d.launch.py of tuw_marker.
@@ -82,7 +81,7 @@ params_file_arg = DeclareLaunchArgument(
 detection_topic_arg = DeclareLaunchArgument(
     'detection_topic',
     default_value='marker/detection',
-    description='topic of the marker detections read by ekf2D (e.g. marker for aruco_tracker)',
+    description='topic of the marker detections read by ekf2D (remapped if not marker/detection)',
 )
 initial_x_arg = DeclareLaunchArgument(
     'initial_x',
