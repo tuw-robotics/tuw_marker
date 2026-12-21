@@ -63,7 +63,7 @@ install(TARGETS ${PROJECT_NAME}
 )
 
 # rviz2 looks for the display icons in share/<package>/icons/classes/<class name>.png
-install(DIRECTORY icons media config
+install(DIRECTORY icons media config launch
   DESTINATION share/${PROJECT_NAME}
 )
 
