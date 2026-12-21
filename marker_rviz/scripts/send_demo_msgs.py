@@ -12,6 +12,7 @@ and the tf map -> base_link.
 """
 
 from math import cos, pi, sin
+import signal
 
 import rclpy
 from geometry_msgs.msg import Pose, Quaternion, TransformStamped
@@ -128,7 +129,12 @@ def main():
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except Exception:  # noqa: B902
+        if rclpy.ok():
+            raise  # a real error, not ctrl-c shutting down the context while spinning
     finally:
+        # ctrl-c in ros2 launch sends SIGINT twice (terminal and launch), ignore the second while shutting down
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
         node.destroy_node()
         rclpy.try_shutdown()
 
