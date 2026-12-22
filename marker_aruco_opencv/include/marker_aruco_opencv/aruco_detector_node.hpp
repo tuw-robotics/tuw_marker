@@ -30,6 +30,8 @@
 #ifndef MARKER_ARUCO_OPENCV__ARUCO_DETECTOR_NODE_HPP_
 #define MARKER_ARUCO_OPENCV__ARUCO_DETECTOR_NODE_HPP_
 
+#include <cstdint>
+#include <set>
 #include <string>
 
 #include <opencv2/core.hpp>
@@ -50,10 +52,11 @@ namespace marker_aruco_opencv
  *             image_raw/compressed (sensor_msgs/CompressedImage) camera image, if image_compressed is true
  *             camera_info          (sensor_msgs/CameraInfo) intrinsics, images are skipped until one is received
  * publishes:  marker/detection     (marker_msgs/MarkerDetection) one message per image, header of the image,
- *             one marker per detected ArUco marker with its id and its pose in the camera (optical) frame,
+ *             one marker per detected ArUco marker (of the whitelist) with its id and its pose in the camera (optical) frame,
  *             the z-axis of a marker points out of its face (OpenCV aruco convention)
  *             marker/image         (sensor_msgs/Image) only if publish_debug_image is true, the received image as rgb8
- *             with the detected markers (outline, id) and their pose (axes x red, y green, z blue) drawn
+ *             with the detected markers (outline, id) and their pose (axes x red, y green, z blue) drawn,
+ *             markers not on the whitelist are drawn gray and without pose
  * parameters: dictionary          (string, startup only) ArUco dictionary, e.g. 4X4_50, 5X5_100, ARUCO_ORIGINAL, APRILTAG_36h11, default 4X4_50
  *             marker_size         (double, startup only) [m] side length of the black square, default 0.0742
  *             image_compressed    (bool, startup only) subscribe image_raw/compressed instead of image_raw, default false
@@ -62,6 +65,7 @@ namespace marker_aruco_opencv
  *             distance_min        (double, startup only) [m] MarkerDetection.distance_min, default 0.0
  *             distance_max        (double, startup only) [m] MarkerDetection.distance_max, default 0.0 (unknown)
  *             distance_max_id     (double, startup only) [m] MarkerDetection.distance_max_id, default 0.0 (unknown)
+ *             whitelist           (integer array, startup only) ids of the markers to publish, others are ignored, default empty (all)
  */
 class ArucoDetectorNode : public rclcpp::Node
 {
@@ -91,6 +95,7 @@ private:
   float distance_min_;
   float distance_max_;
   float distance_max_id_;
+  std::set<int64_t> whitelist_;  ///< ids of the markers to publish, empty for all
   cv::Mat object_points_;       ///< corners of a marker in its own frame, order of cv::aruco: top-left, top-right, bottom-right, bottom-left
   cv::Mat camera_matrix_;       ///< empty until a valid camera_info is received
   cv::Mat distortion_;

@@ -35,6 +35,7 @@
 #include <functional>
 #include <map>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 #include <opencv2/calib3d.hpp>
@@ -113,6 +114,9 @@ ArucoDetectorNode::ArucoDetectorNode(const rclcpp::NodeOptions & options)
   distance_max_ = static_cast<float>(this->declare_parameter<double>("distance_max", 0.0, startup_only("[m] MarkerDetection.distance_max, 0 for unknown")));
   distance_max_id_ =
     static_cast<float>(this->declare_parameter<double>("distance_max_id", 0.0, startup_only("[m] MarkerDetection.distance_max_id, 0 for unknown")));
+  const std::vector<int64_t> whitelist = this->declare_parameter<std::vector<int64_t>>(
+    "whitelist", std::vector<int64_t>{}, startup_only("ids of the markers to publish, others are ignored and drawn gray in the debug image, empty for all"));
+  whitelist_.insert(whitelist.begin(), whitelist.end());
   if (marker_size_ <= 0.0) {
     throw std::invalid_argument("marker_size must be > 0");
   }
@@ -144,6 +148,13 @@ ArucoDetectorNode::ArucoDetectorNode(const rclcpp::NodeOptions & options)
   RCLCPP_INFO(
     this->get_logger(), "%s markers of %.4f m in [%s] with [%s], publishing on [%s]",
     marker_type_.c_str(), marker_size_, image_topic.c_str(), sub_camera_info_->get_topic_name(), pub_marker_->get_topic_name());
+  if (!whitelist_.empty()) {
+    std::string ids;
+    for (const int64_t id : whitelist_) {
+      ids += " " + std::to_string(id);
+    }
+    RCLCPP_INFO(this->get_logger(), "whitelist, only these ids are published:%s", ids.c_str());
+  }
   if (publish_debug_image_) {
     RCLCPP_INFO(this->get_logger(), "debug image on [%s]", pub_debug_image_->get_topic_name());
   }
@@ -258,6 +269,21 @@ marker_msgs::msg::MarkerDetection ArucoDetectorNode::detect(const cv::Mat & imag
   std::vector<int> ids;
   std::vector<std::vector<cv::Point2f>> corners;
   detector_.detectMarkers(image, corners, ids);
+  if (!whitelist_.empty()) {
+    // keep only the markers of the whitelist, the others are just drawn
+    std::vector<int> ids_accepted, ids_ignored;
+    std::vector<std::vector<cv::Point2f>> corners_accepted, corners_ignored;
+    for (size_t i = 0; i < ids.size(); ++i) {
+      const bool accepted = whitelist_.count(ids[i]) > 0;
+      (accepted ? ids_accepted : ids_ignored).push_back(ids[i]);
+      (accepted ? corners_accepted : corners_ignored).push_back(corners[i]);
+    }
+    if (debug_image != nullptr && !ids_ignored.empty()) {
+      cv::aruco::drawDetectedMarkers(*debug_image, corners_ignored, ids_ignored, cv::Scalar(128, 128, 128));
+    }
+    ids.swap(ids_accepted);
+    corners.swap(corners_accepted);
+  }
   if (debug_image != nullptr && !ids.empty()) {
     cv::aruco::drawDetectedMarkers(*debug_image, corners, ids);
   }

@@ -55,6 +55,7 @@ until a `camera_info` with a focal length is received. `fov_horizontal` and `fov
 | `distance_min` | `0.0` | [m] `MarkerDetection.distance_min` |
 | `distance_max` | `0.0` | [m] `MarkerDetection.distance_max`, 0 for unknown |
 | `distance_max_id` | `0.0` | [m] `MarkerDetection.distance_max_id`, 0 for unknown |
+| `whitelist` | not set | ids of the markers to publish, e.g. `[1, 2, 5]`. Other markers are ignored and drawn gray and without pose in the debug image. Not set: all markers (ROS 2 does not accept an empty list `[]` in a parameter file) |
 
 The launch file remaps the topics with the arguments `image` (default `camera/image_raw`), `camera_info`
 (default `camera/camera_info`) and `detection_topic` (default `marker/detection`). The node is also a composable
