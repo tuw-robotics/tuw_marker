@@ -18,3 +18,6 @@
     distance_min: 0.0
     distance_max: 0.0
     distance_max_id: 0.0
+    # ids of the markers to publish, others are ignored and drawn gray in the debug image,
+    # leave it out for all markers (ROS 2 does not accept an empty list [] here)
+    # whitelist: [1, 2, 5]
